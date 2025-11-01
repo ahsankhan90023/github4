@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container mt-5">
+        <form id="my form">
+            <div class="mb-3">
+                <label for="username" class="form">username :</label>
+                <input type="text" class="form-control" id="username" name="username">
+            </div>
+            <div class="mb-3">
+                <label for="email" class="form-control">email :</label>
+                <input type="email" class="form-control" id="email" name="email">
+            </div><div class="mb-3">
+                <label for="message" class="form-label">message :</label>
+                <textarea class="form-control" id="message" name="message" rows="4"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">submit</button>
+        </form>
+    </div>
+    <script>
+        $ (document) .ready(function (){
+            $ ('#myform').submit(function(event){
+                event.preventDefault(); // prevent default form
+            submission 
+            //validate form feilds
+            let isValid = true;
+            const username = $ ('#username').val() . trim();
+            const email =$ ('#email').val().trim();
+            const message = $ ('#message').val.trim();
+
+            if (username == ''){
+                alert('user name is required');
+                isValid = false ;
+            }
+            if (email === '') {
+                alert ('email is required');
+                isisValid = false ;
+            }
+            if (message === '') {
+                alert ('message is required');
+                isisValid = false ;
+            }
+            if (isValid){
+                const formData = {
+                    username: username ,
+                    email : email ,
+                    message: message ,
+                };
+            //use ajax to submitthe form data
+            $.ajax({
+                url : 
+            'https//jsonplaceholder.typicode.com/posts',//mock API endpoint
+            type: 'POST',
+            data: JSON.stringify(formData),
+            contentType:'application/json; charset=utf-8',
+            dataType:'json',
+            success:function(response){
+                alert('form submitted successfully !');
+                console.log('server response :', response);
+            },
+            error:function(xhr, status, error){
+                console.error('Error:',error);
+            }
+            });
+            }
+            });
+        });
+    </script>
+</body>
+</html>
